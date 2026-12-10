@@ -4,9 +4,11 @@ import { AppService } from './app.service.js';
 import { UserController } from './user/user.controller.js';
 import { ProductService } from './product/product.service.js';
 import { ProductController } from './product/product.controller.js';
+import { EmployeeModule } from './employee/employee.module.js';
 
+// Parent/Root Module that serves as the entry point for the application. It imports other modules, controllers, and providers to create a cohesive application structure.
 @Module({
-  imports: [],
+  imports: [EmployeeModule],
   controllers: [AppController, UserController, ProductController],
   providers: [AppService, ProductService],
 })

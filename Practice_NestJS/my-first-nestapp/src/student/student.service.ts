@@ -118,6 +118,27 @@ export class StudentService {
         if (index !== -1) {
             // splice(index, 1) mutates the original array by removing one item.
             // It returns an array of removed items, even when only one is removed.
+// In JavaScript (and TypeScript), splice() returns a new array containing the elements that were removed—or an empty array ([]) if no elements were removed. [1] (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice?googsrc=ai-uk), [2] (https://www.freecodecamp.org/news/javascript-splice-how-to-use-the-splice-js-array-method/?googsrc=ai-uk), [3] (https://www.geeksforgeeks.org/typescript/typescript-array-splice-method/?googsrc=ai-uk)
+// Keep in mind that splice() also changes the original array in place (it doesn't return the updated original array). [1] (https://www.freecodecamp.org/news/javascript-splice-how-to-use-the-splice-js-array-method/?googsrc=ai-uk), [2] (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice?googsrc=ai-uk)
+
+// Quick Example
+
+// javascript
+// const fruits = ['apple', 'banana', 'cherry', 'date'];
+// const removed = fruits.splice(1, 2, 'mango');
+
+// // removed -> ['banana', 'cherry']
+// // fruits  -> ['apple', 'mango', 'date']
+// Use code with caution.
+
+// Key Cases
+
+// • Elements removed: Returns an array of just the deleted items, in order.
+// • Only inserting items (deleteCount is 0): Returns [].
+// • No deleteCount passed: Removes everything from start to the end of the array and returns those removed elements. [1] (https://www.youtube.com/watch?v=C4ZeCG6bef0&t=10&googsrc=ai-uk), [2] (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice?googsrc=ai-uk), [3] (https://www.freecodecamp.org/news/javascript-splice-how-to-use-the-splice-js-array-method/?googsrc=ai-uk), [4] (https://www.geeksforgeeks.org/typescript/typescript-array-splice-method/?googsrc=ai-uk)
+// For full details, check the MDN Array.prototype.splice() reference. [1] (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice?googsrc=ai-uk)
+// Were you asking about JavaScript/TypeScript, or a different language or tool (like Perl, R, or video editing)? Let me know so I can give you the exact behaviour for what you're using.
+
             deletedStudent = this.students.splice(index, 1);
         } else {
             throw new NotFoundException("Student not found!");

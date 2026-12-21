@@ -6,4 +6,4 @@ import { StudentService } from './student.service.js';
   controllers: [StudentController],
   providers: [StudentService]
 })
-export class StudentModule {}
+export class StudentModule { }

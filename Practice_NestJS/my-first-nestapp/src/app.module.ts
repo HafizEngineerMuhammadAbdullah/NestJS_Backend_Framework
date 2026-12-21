@@ -17,12 +17,19 @@ import { DatabaseService } from './database/database.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { EvService } from './ev/ev.service.js';
 import { EvController } from './ev/ev.controller.js';
+import { MongooseModule } from '@nestjs/mongoose';
+import { MystudentService } from './mystudent/mystudent.service.js';
+import { MystudentController } from './mystudent/mystudent.controller.js';
+import { MystudentModule } from './mystudent/mystudent.module.js';
 
 // Parent/Root Module that serves as the entry point for the application. It imports other modules, controllers, and providers to create a cohesive application structure.
 @Module({
-  imports: [EmployeeModule, CategoryModule, StudentModule, CustomerModule, ConfigModule.forRoot({
-    isGlobal: true,
-  })],
+  imports: [EmployeeModule, CategoryModule, StudentModule, CustomerModule,
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    MongooseModule.forRoot(process.env.MONGODB_URI!),
+    MystudentModule],
   controllers: [AppController, UserController, ProductController, UsernameController, UserRolesController, ExceptionController, DatabaseController, EvController],
   providers: [AppService, ProductService, DatabaseService, EvService],
 })

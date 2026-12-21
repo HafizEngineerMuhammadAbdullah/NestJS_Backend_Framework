@@ -5,6 +5,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 // @Injectable() marks StudentService as a class NestJS can manage and inject.
 @Injectable()
 export class StudentService {
+ 
     // `private` means this property is only accessible inside StudentService.
     // TypeScript infers an array of student-shaped objects from these examples.
     // Each object has numeric `id` and `age` fields and string `name` and `course` fields.

@@ -8,23 +8,49 @@ export class MystudentService {
     constructor(
         // use to Register Schema
         @InjectModel(MyStudent.name) private studentModel: Model<MyStudentDocument>
-    ) {}
+    ) { }
 
 
 
-    async createStudent(data : Partial<MyStudent>) : Promise<MyStudent>{
-          const newStudent = new this.studentModel(data);
-          return newStudent.save();//insert the data into database
+    async createStudent(data: Partial<MyStudent>): Promise<MyStudent> {
+        const newStudent = new this.studentModel(data);
+        return newStudent.save();//insert the data into database
     }
 
 
-    async getAllStudents(): Promise<MyStudent[]>{
+    async getAllStudents(): Promise<MyStudent[]> {
         return this.studentModel.find().exec();//handle promises precisely
     }
 
-    async getStudentById(id:string) : Promise<MyStudent | null>{
-         return this.studentModel.findById(id).exec();//handle promises precisely
+    async getStudentById(id: string): Promise<MyStudent | null> {
+        return this.studentModel.findById(id).exec();//handle promises precisely
     }
+
+
+    async updateStudent(id: string, data: Partial<MyStudent>): Promise<MyStudent | null> {
+        // return this.studentModel.findByIdAndUpdate(id, data, { new: true }).exec();
+        const updatedData = await this.studentModel.findByIdAndUpdate(
+            id,
+            {
+                name: data.name ?? null,
+                age: data.age ?? null,
+                email: data.email ?? null,
+            },
+            { overwrite: true, new: true });
+        return updatedData;
+    }
+
+    async patchStudent(id: string, data: Partial<MyStudent>): Promise<MyStudent | null> {
+        return this.studentModel.findByIdAndUpdate(id, data, { new: true }).exec();
+    }
+
+
+
+    async deleteStudent(id: string): Promise<MyStudent | null> {
+          return this.studentModel.findByIdAndDelete(id).exec();
+    }
+
+
 }
 
 
@@ -59,4 +85,3 @@ export class MystudentService {
 
 // Keep `MystudentService` and `MystudentController` in `MystudentModule`, and remove them from `AppModule`’s `providers` and `controllers`. `AppModule` should import `MystudentModule`, as it already does.
 
- 

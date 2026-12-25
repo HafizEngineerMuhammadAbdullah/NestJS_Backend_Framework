@@ -15,6 +15,13 @@ export class MyuserService {
                 street : '123',
                 city: 'Karachi'
             }
-        })
+        });
+
+        return myUser.save();
     }
+
+
+    async findAll() : Promise<MyUser[]>{
+        return this.myUserModel.find();
+    } 
 }

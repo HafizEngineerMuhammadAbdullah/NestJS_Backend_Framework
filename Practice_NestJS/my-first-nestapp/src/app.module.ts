@@ -23,6 +23,9 @@ import { MystudentController } from './mystudent/mystudent.controller.js';
 import { MystudentModule } from './mystudent/mystudent.module.js';
 import { MyuserModule } from './myuser/myuser.module.js';
 import { BusinessModule } from './business/business.module.js';
+import { MyproductModule } from './myproduct/myproduct.module.js';
+import { LibraryModule } from './library/library.module.js';
+import { ProjectModule } from './project/project.module.js';
 
 // Parent/Root Module that serves as the entry point for the application. It imports other modules, controllers, and providers to create a cohesive application structure.
 @Module({
@@ -33,7 +36,10 @@ import { BusinessModule } from './business/business.module.js';
     MongooseModule.forRoot(process.env.MONGODB_URI!),
     MystudentModule,
     MyuserModule,
-    BusinessModule],
+    BusinessModule,
+    MyproductModule,
+    LibraryModule,
+    ProjectModule],
   controllers: [AppController, UserController, ProductController, UsernameController, UserRolesController, ExceptionController, DatabaseController, EvController],
   providers: [AppService, ProductService, DatabaseService, EvService],
 })

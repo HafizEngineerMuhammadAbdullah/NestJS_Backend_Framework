@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { UserModule } from './user/user.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { EmployeesModule } from './employees/employees.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,6 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'postgresql_db',
     }),
     UserModule,
+    EmployeesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -32,3 +32,6 @@ export class SupabaseAuthGuard implements CanActivate {
 
   }
 }
+
+// Rate Limit :- Applying Limit on the number of requests :-
+// like OTP verification,Password validation for Heavy requests, to enhance the App Performance otherwise App performance would be slow

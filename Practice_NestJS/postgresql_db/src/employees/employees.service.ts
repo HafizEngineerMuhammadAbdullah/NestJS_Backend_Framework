@@ -61,6 +61,14 @@ export class EmployeesService {
             throw new NotFoundException(`Employee with id ${id} Not Found`);
         }
 
+
+
+
+        // `employeeRepository.delete(id)` returns a TypeORM **delete result**, not the deleted employee. In this case it contains `raw: []` and `affected: 1`: one row was removed, but the query didn’t return that row.
+
+        // `JSON.stringify(deletedData)` turns that result into text, which gets appended to your `message`. Your service returns `{ message: string }`, not an employee object. The backslashes you see (`\"`) are likely JSON escaping the quotes inside that message.
+
+        // If you need to include the deleted employee’s details, fetch it before deleting, then return that saved entity along with the message. See `employees.service.ts`.
         return {
             message: `Employee with id ${id} has been removed Successfully... ${JSON.stringify(deletedData)}`
         }
@@ -69,8 +77,8 @@ export class EmployeesService {
 
     //  Filter & Search(find) the Data using @Query from Supabase PostgreSQL Database:-
     // Query Paramaters(URL?key = value):-
-    // filter data on the basis of name, or department, or position
-    async searchEmployees(filters: { name?: string; department?: string; position?: string; }): Promise<Employee[]> {
+    // filter data on the basis of name, department, position, or salary
+    async searchEmployees(filters: { name?: string; department?: string; position?: string; salary?: number }): Promise<Employee[]> {
         const query = this.employeeRepository.createQueryBuilder('employee');
 
 
@@ -81,13 +89,26 @@ export class EmployeesService {
         }
 
         if (filters.department) {
-            query.andWhere('employee.department = :dept', { department: `${filters.department}` });//  Khan, Ali Khan, Khan Ahmed
+            query.andWhere('employee.department = :department', { department: `${filters.department}` });//  Khan, Ali Khan, Khan Ahmed
         }
 
 
         if (filters.position) {
-            query.andWhere('employee.position = :pos', { position: `${filters.position}` });//  Khan, Ali Khan, Khan Ahmed
+            query.andWhere('employee.position = :position', { position: `${filters.position}` });//  Khan, Ali Khan, Khan Ahmed
         }
+
+
+
+        // The search route never reads or forwards salary from the URL, so the service filter is never given 50000. I’ll wire that query parameter through and ensure the service checks for undefined rather than treating zero as “not provided.”
+        if (filters.salary !== undefined) {
+            query.andWhere('employee.salary = :salary', { salary: filters.salary });
+        }
+
+
+        // I updated employees.controller.ts to parse and forward salary, and employees.service.ts to apply the filter whenever it’s provided.
+
+        // Try http://localhost:3000/employees/search?salary=50000 again. I couldn’t verify with a build because the C: drive is full (ENOSPC); git diff --check passed
+
 
 
         return query.getMany();// get Multiple Data
